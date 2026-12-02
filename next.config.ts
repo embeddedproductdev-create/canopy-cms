@@ -5,7 +5,7 @@ const PUBLIC_COLLECTIONS = ['page', 'case-study', 'blog', 'capability', 'industr
 const nextConfig = {
   // Page-data workers each start a local D1 (miniflare) on the same SQLite file during `build:cf`;
   // more than one of them racing for it fails with SQLITE_BUSY, so collect page data in one worker.
-  experimental: { cpus: 1 },
+  experimental: { cpus: 1, agentUpgrade: 'security' as const },
   images: {
     localPatterns: [
       {
